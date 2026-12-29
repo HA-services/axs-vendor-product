@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vendor_location_form" model="ir.ui.view">
+        <field name="name">axv.vendor.location.form</field>
+        <field name="model">axv.vendor.location</field>
+        <field name="arch" type="xml">
+            <form string="Vendor Location">
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-cubes" type="object" name="action_open_stock">
+                            <field name="stock_count" string="Stock Lines" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Main warehouse"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" context="{'res_partner_search_mode': 'supplier'}"/>
+                            <field name="delivery_days"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Address">
+                            <field name="street"/>
+                            <field name="zip"/>
+                            <field name="city"/>
+                            <field name="country_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Opening hours, pickup instructions"/>
+                    <p class="text-muted small">Vendor locations are the vendor's warehouses. They are not part of your own
+                        warehouses and do not move stock.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vendor_location_list" model="ir.ui.view">
+        <field name="name">axv.vendor.location.list</field>
+        <field name="model">axv.vendor.location</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Locations">
+                <field name="sequence" widget="handle"/>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="city"/>
+                <field name="country_id"/>
+                <field name="delivery_days"/>
+                <field name="stock_count" string="Stock Lines"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vendor_location_search" model="ir.ui.view">
+        <field name="name">axv.vendor.location.search</field>
+        <field name="model">axv.vendor.location</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="city"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vendor_location" model="ir.actions.act_window">
+        <field name="name">Vendor Locations</field>
+        <field name="res_model">axv.vendor.location</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a vendor location</p>
+            <p>A vendor location is a warehouse of a vendor, with its average delivery time. Vendor stock is kept per location.</p>
+        </field>
+    </record>
+
+    <record id="view_vendor_stock_list" model="ir.ui.view">
+        <field name="name">axv.vendor.stock.list</field>
+        <field name="model">axv.vendor.stock</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Stock" editable="bottom" decoration-muted="outdated" decoration-danger="not outdated and quantity == 0">
+                <field name="partner_id"/>
+                <field name="vendor_product_id" options="{'no_create': True}"/>
+                <field name="product_id" optional="show"/>
+                <field name="location_id" options="{'no_create': True}"/>
+                <field name="quantity" sum="Total"/>
+                <field name="uom_id"/>
+                <field name="product_qty" optional="show" sum="Total"/>
+                <field name="product_uom_id" optional="hide"/>
+                <field name="delivery_days" optional="show"/>
+                <field name="update_date" optional="show"/>
+                <field name="outdated" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vendor_stock_pivot" model="ir.ui.view">
+        <field name="name">axv.vendor.stock.pivot</field>
+        <field name="model">axv.vendor.stock</field>
+        <field name="arch" type="xml">
+            <pivot string="Vendor Stock Analysis">
+                <field name="product_tmpl_id" type="row"/>
+                <field name="partner_id" type="col"/>
+                <field name="product_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_vendor_stock_graph" model="ir.ui.view">
+        <field name="name">axv.vendor.stock.graph</field>
+        <field name="model">axv.vendor.stock</field>
+        <field name="arch" type="xml">
+            <graph string="Vendor Stock" type="bar">
+                <field name="partner_id"/>
+                <field name="product_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_vendor_stock_search" model="ir.ui.view">
+        <field name="name">axv.vendor.stock.search</field>
+        <field name="model">axv.vendor.stock</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vendor_product_id"/>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="location_id"/>
+                <filter name="current" string="Current" domain="[('outdated', '=', False)]"/>
+                <filter name="outdated" string="Outdated" domain="[('outdated', '=', True)]"/>
+                <separator/>
+                <filter name="available" string="Available" domain="[('quantity', '>', 0)]"/>
+                <filter name="empty" string="Out of Stock" domain="[('quantity', '=', 0)]"/>
+                <group>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vendor_stock" model="ir.actions.act_window">
+        <field name="name">Vendor Stock</field>
+        <field name="res_model">axv.vendor.stock</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No vendor stock yet</p>
+            <p>Enter stock on vendor products or import a vendor stock list. Vendor stock is for information and does not
+                change your own inventory.</p>
+        </field>
+    </record>
+
+    <record id="action_mark_stock_outdated" model="ir.actions.server">
+        <field name="name">Mark as Outdated</field>
+        <field name="model_id" ref="model_axv_vendor_stock"/>
+        <field name="binding_model_id" ref="model_axv_vendor_stock"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('purchase.group_purchase_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_mark_outdated()</field>
+    </record>
+</odoo>

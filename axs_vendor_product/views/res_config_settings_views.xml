@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_vendor" model="ir.ui.view">
+        <field name="name">res.config.settings.form.axv.vendor</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='purchase']" position="inside">
+                <block title="Vendor Catalog" name="axv_vendor_catalog">
+                    <setting id="axv_auto_catalog" string="Vendor Catalog from Product Prices"
+                             help="Every vendor price added to a product also creates a vendor product.">
+                        <field name="axv_auto_catalog"/>
+                        <div class="mt8">
+                            <button name="action_axv_generate_catalog" type="object" string="Add Existing Vendor Prices"
+                                    icon="oi-arrow-right" class="btn-link"/>
+                        </div>
+                    </setting>
+                    <setting id="axv_stale_days" string="Outdate Old Vendor Stock"
+                             help="Stock not updated for this number of days is marked as outdated every night. 0 keeps it.">
+                        <field name="axv_stale_days"/> days
+                    </setting>
+                    <setting id="axv_templates" string="Import Templates"
+                             help="Spreadsheets with the columns of the price and stock imports.">
+                        <button name="action_axv_price_template" type="object" string="Prices Template"
+                                icon="fa-download" class="btn-link"/>
+                        <button name="action_axv_stock_template" type="object" string="Stock Template"
+                                icon="fa-download" class="btn-link"/>
+                    </setting>
+                    <setting id="axv_price_tips" string="Price Import Tips" help="Shown in the Help tab of the price import.">
+                        <field name="axv_price_tips"/>
+                    </setting>
+                    <setting id="axv_stock_tips" string="Stock Import Tips" help="Shown in the Help tab of the stock import.">
+                        <field name="axv_stock_tips"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

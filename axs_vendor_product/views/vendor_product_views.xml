@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vendor_price_list_embedded" model="ir.ui.view">
+        <field name="name">axv.vendor.price.list.embedded</field>
+        <field name="model">axv.vendor.price</field>
+        <field name="arch" type="xml">
+            <list string="Prices" editable="bottom" decoration-muted="outdated">
+                <field name="sequence" widget="handle"/>
+                <field name="min_qty"/>
+                <field name="uom_id" optional="show"/>
+                <field name="price"/>
+                <field name="currency_id" options="{'no_create': True}" groups="base.group_multi_currency"/>
+                <field name="date_start" optional="show"/>
+                <field name="date_end" optional="show"/>
+                <field name="delay" optional="show"/>
+                <field name="outdated" optional="show"/>
+                <field name="sync_state" widget="badge" decoration-success="sync_state == 'synced'"
+                       decoration-warning="sync_state in ('no_product', 'uom')" decoration-muted="sync_state in ('outdated', 'inactive')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vendor_product_form" model="ir.ui.view">
+        <field name="name">axv.vendor.product.form</field>
+        <field name="model">axv.vendor.product</field>
+        <field name="arch" type="xml">
+            <form string="Vendor Product">
+                <header>
+                    <button name="action_create_rfq" type="object" string="Create RFQ" class="btn-primary"
+                            invisible="not product_id or not active" groups="purchase.group_purchase_user"/>
+                    <button name="action_link_products" type="object" string="Link by Barcode or Reference"
+                            invisible="product_id or product_tmpl_id" groups="purchase.group_purchase_manager"/>
+                    <button name="action_create_product" type="object" string="Create Product"
+                            invisible="product_id or product_tmpl_id" groups="purchase.group_purchase_manager"
+                            confirm="Create a new product from this vendor product?"/>
+                    <button name="action_open_url" type="object" string="Vendor Page" invisible="not url"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="current_currency_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-cubes" type="object" name="action_open_stock">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="stock_qty" nolabel="1"/> <field name="uom_id" nolabel="1" readonly="1"/></span>
+                                <span class="o_stat_text">Vendor Stock</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-tag" type="object" name="action_open_prices">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="current_price" nolabel="1"/></span>
+                                <span class="o_stat_text">Current Price</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Name in the vendor catalog"/></h1>
+                        <div class="d-flex gap-2 align-items-baseline">
+                            <label for="code" class="text-muted"/>
+                            <field name="code" placeholder="VC-1001" class="oe_inline"/>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not uom_warning">
+                        <field name="uom_warning" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Vendor">
+                            <field name="partner_id" context="{'res_partner_search_mode': 'supplier'}"/>
+                            <field name="barcode"/>
+                            <field name="url" widget="url" placeholder="https://"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Your Product">
+                            <field name="product_id"/>
+                            <field name="product_tmpl_id" readonly="product_id"/>
+                            <field name="uom_id" options="{'no_create': True}"/>
+                            <field name="product_uom_id" invisible="not product_uom_id"/>
+                        </group>
+                        <group string="Stock">
+                            <field name="stock_state" widget="badge" decoration-success="stock_state == 'available'"
+                                   decoration-danger="stock_state == 'out'"/>
+                            <field name="stock_product_qty" invisible="not product_uom_id"/>
+                            <field name="delivery_days"/>
+                            <field name="stock_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Prices" name="prices">
+                            <field name="price_ids" context="{'default_vendor_product_id': id, 'list_view_ref': 'axs_vendor_product.view_vendor_price_list_embedded'}"/>
+                            <p class="text-muted small mt-2">
+                                Prices are per vendor unit. Linked to a product, current prices are used in purchase orders
+                                as vendor prices of that product; outdated prices are kept for history only.
+                            </p>
+                        </page>
+                        <page string="Stock" name="stock">
+                            <field name="stock_ids" context="{'default_vendor_product_id': id}">
+                                <list editable="bottom" decoration-muted="outdated">
+                                    <field name="partner_id" column_invisible="1"/>
+                                    <field name="location_id" options="{'no_create': True}"
+                                           context="{'default_partner_id': parent.partner_id}"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="product_qty" optional="show"/>
+                                    <field name="delivery_days" optional="show"/>
+                                    <field name="update_date" optional="show"/>
+                                    <field name="outdated" optional="show"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Vendor description, packaging, notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vendor_product_list" model="ir.ui.view">
+        <field name="name">axv.vendor.product.list</field>
+        <field name="model">axv.vendor.product</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Products">
+                <field name="current_currency_id" column_invisible="1"/>
+                <field name="partner_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="product_id" optional="show"/>
+                <field name="current_price"/>
+                <field name="current_min_qty" string="Min. Qty" optional="hide"/>
+                <field name="stock_qty"/>
+                <field name="uom_id" string="Unit"/>
+                <field name="stock_state" widget="badge" decoration-success="stock_state == 'available'"
+                       decoration-danger="stock_state == 'out'" optional="show"/>
+                <field name="delivery_days" optional="show"/>
+                <field name="stock_date" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vendor_product_search" model="ir.ui.view">
+        <field name="name">axv.vendor.product.search</field>
+        <field name="model">axv.vendor.product</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="complete_name" string="Vendor Product" filter_domain="['|', '|', ('name', 'ilike', self), ('code', 'ilike', self), ('barcode', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="product_tmpl_id"/>
+                <filter name="linked" string="Linked to a Product" domain="[('product_tmpl_id', '!=', False)]"/>
+                <filter name="unlinked" string="Not Linked" domain="[('product_tmpl_id', '=', False)]"/>
+                <separator/>
+                <filter name="in_stock" string="In Stock" domain="[('stock_state', '=', 'available')]"/>
+                <filter name="out_stock" string="Out of Stock" domain="[('stock_state', '=', 'out')]"/>
+                <filter name="unknown_stock" string="Stock Unknown" domain="[('stock_state', '=', 'unknown')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_stock" string="Stock Status" context="{'group_by': 'stock_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vendor_product" model="ir.actions.act_window">
+        <field name="name">Vendor Products</field>
+        <field name="res_model">axv.vendor.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the first product of a vendor catalog</p>
+            <p>Vendor products keep the vendor's own names and codes, prices and stock, and can be linked to your products.
+                Import a whole catalog from a spreadsheet with Import Vendor Data.</p>
+        </field>
+    </record>
+
+    <record id="view_vendor_price_list" model="ir.ui.view">
+        <field name="name">axv.vendor.price.list</field>
+        <field name="model">axv.vendor.price</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Prices" decoration-muted="outdated" create="0">
+                <field name="partner_id"/>
+                <field name="vendor_product_id"/>
+                <field name="product_id" optional="show"/>
+                <field name="min_qty"/>
+                <field name="uom_id"/>
+                <field name="price"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <field name="date_start" optional="show"/>
+                <field name="date_end" optional="show"/>
+                <field name="delay" optional="hide"/>
+                <field name="outdated"/>
+                <field name="sync_state" widget="badge" decoration-success="sync_state == 'synced'"
+                       decoration-warning="sync_state in ('no_product', 'uom')" decoration-muted="sync_state in ('outdated', 'inactive')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vendor_price_search" model="ir.ui.view">
+        <field name="name">axv.vendor.price.search</field>
+        <field name="model">axv.vendor.price</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vendor_product_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <filter name="current" string="Current" domain="[('outdated', '=', False)]"/>
+                <filter name="outdated" string="Outdated" domain="[('outdated', '=', True)]"/>
+                <group>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mark_prices_outdated" model="ir.actions.server">
+        <field name="name">Mark as Outdated</field>
+        <field name="model_id" ref="model_axv_vendor_price"/>
+        <field name="binding_model_id" ref="model_axv_vendor_price"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('purchase.group_purchase_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_mark_outdated()</field>
+    </record>
+
+    <record id="action_link_vendor_products" model="ir.actions.server">
+        <field name="name">Link Products by Barcode or Reference</field>
+        <field name="model_id" ref="model_axv_vendor_product"/>
+        <field name="binding_model_id" ref="model_axv_vendor_product"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('purchase.group_purchase_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_link_products()</field>
+    </record>
+
+    <record id="action_vendor_price" model="ir.actions.act_window">
+        <field name="name">Vendor Prices</field>
+        <field name="res_model">axv.vendor.price</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_current': 1}</field>
+    </record>
+</odoo>
