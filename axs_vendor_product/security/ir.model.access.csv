@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vendor_product_user,vendor product user,model_axv_vendor_product,base.group_user,1,0,0,0
+access_vendor_product_manager,vendor product manager,model_axv_vendor_product,purchase.group_purchase_manager,1,1,1,1
+access_vendor_price_user,vendor price user,model_axv_vendor_price,base.group_user,1,0,0,0
+access_vendor_price_manager,vendor price manager,model_axv_vendor_price,purchase.group_purchase_manager,1,1,1,1
+access_vendor_location_user,vendor location user,model_axv_vendor_location,base.group_user,1,0,0,0
+access_vendor_location_manager,vendor location manager,model_axv_vendor_location,purchase.group_purchase_manager,1,1,1,1
+access_vendor_stock_user,vendor stock user,model_axv_vendor_stock,base.group_user,1,0,0,0
+access_vendor_stock_manager,vendor stock manager,model_axv_vendor_stock,purchase.group_purchase_manager,1,1,1,1
+access_import_wizard_manager,vendor import manager,model_axv_import_wizard,purchase.group_purchase_manager,1,1,1,1
+access_import_line_manager,vendor import line manager,model_axv_import_line,purchase.group_purchase_manager,1,1,1,1

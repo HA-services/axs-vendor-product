@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_vendor" model="ir.ui.view">
+        <field name="name">product.template.form.axv.vendor</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_axv_vendor_products" type="object" icon="fa-truck"
+                        invisible="not axv_vendor_product_count">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="axv_vendor_qty" nolabel="1"/></span>
+                        <span class="o_stat_text"><field name="axv_vendor_product_count" nolabel="1"/> Vendor Products</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Vendor Stock" name="axv_vendor_stock" invisible="not axv_vendor_product_count">
+                    <field name="axv_vendor_stock_ids" readonly="1" nolabel="1">
+                        <tree decoration-danger="quantity == 0">
+                            <field name="partner_id"/>
+                            <field name="location_id"/>
+                            <field name="vendor_product_id"/>
+                            <field name="quantity"/>
+                            <field name="uom_id"/>
+                            <field name="product_qty" sum="Total"/>
+                            <field name="delivery_days"/>
+                            <field name="update_date"/>
+                        </tree>
+                    </field>
+                    <p class="text-muted small">Current stock of your vendors, for information. It does not change your inventory.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
