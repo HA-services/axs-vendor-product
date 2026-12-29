@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_vendor" model="ir.ui.view">
+        <field name="name">res.partner.form.axv.vendor</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="axv_vendor_product_count" invisible="1"/>
+                <field name="axv_location_count" invisible="1"/>
+                <field name="axv_subscribed" invisible="1"/>
+                <button class="oe_stat_button" name="action_axv_vendor_products" type="object" icon="view_list"
+                        groups="purchase.group_purchase_user" invisible="not axv_vendor_product_count">
+                    <field name="axv_vendor_product_count" string="Vendor Products" widget="statinfo"/>
+                </button>
+                <button class="oe_stat_button" name="action_axv_stock" type="object" icon="inventory_2"
+                        groups="purchase.group_purchase_user" invisible="not axv_vendor_product_count">
+                    <div class="o_stat_info"><span class="o_stat_text">Vendor Stock</span></div>
+                </button>
+                <button class="oe_stat_button" name="action_axv_locations" type="object" icon="location_on"
+                        groups="purchase.group_purchase_user" invisible="not axv_location_count">
+                    <field name="axv_location_count" string="Vendor Locations" widget="statinfo"/>
+                </button>
+                <button class="oe_stat_button" name="action_axv_subscribe" type="object" icon="notifications"
+                        groups="purchase.group_purchase_user" invisible="axv_subscribed or not axv_vendor_product_count">
+                    <div class="o_stat_info"><span class="o_stat_text">Subscribe to Updates</span></div>
+                </button>
+                <button class="oe_stat_button" name="action_axv_unsubscribe" type="object" icon="notifications_active"
+                        groups="purchase.group_purchase_user" invisible="not axv_subscribed">
+                    <div class="o_stat_info"><span class="o_stat_text">Subscribed</span></div>
+                </button>
+                <button class="oe_stat_button" name="action_axv_import" type="object" icon="upload"
+                        groups="purchase.group_purchase_manager" invisible="parent_id">
+                    <div class="o_stat_info"><span class="o_stat_text">Import Vendor Data</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

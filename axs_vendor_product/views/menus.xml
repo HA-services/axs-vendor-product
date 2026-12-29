@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vendor_catalog" name="Vendor Catalog" parent="purchase.menu_purchase_root" sequence="6"
+              groups="purchase.group_purchase_user"/>
+    <menuitem id="menu_vendor_products" name="Vendor Products" parent="menu_vendor_catalog" sequence="10"
+              action="action_vendor_product"/>
+    <menuitem id="menu_vendor_prices" name="Vendor Prices" parent="menu_vendor_catalog" sequence="20"
+              action="action_vendor_price"/>
+    <menuitem id="menu_vendor_stock" name="Vendor Stock" parent="menu_vendor_catalog" sequence="30"
+              action="action_vendor_stock"/>
+    <menuitem id="menu_vendor_locations" name="Vendor Locations" parent="menu_vendor_catalog" sequence="40"
+              action="action_vendor_location"/>
+    <menuitem id="menu_vendor_import" name="Import Vendor Data" parent="menu_vendor_catalog" sequence="50"
+              action="action_import_wizard" groups="purchase.group_purchase_manager"/>
+</odoo>

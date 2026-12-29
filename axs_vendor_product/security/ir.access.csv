@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_vendor_product_user,vendor product user,axv.vendor.product,base.group_user,r,
+access_vendor_product_manager,vendor product manager,axv.vendor.product,purchase.group_purchase_manager,crud,
+access_vendor_price_user,vendor price user,axv.vendor.price,base.group_user,r,
+access_vendor_price_manager,vendor price manager,axv.vendor.price,purchase.group_purchase_manager,crud,
+access_vendor_location_user,vendor location user,axv.vendor.location,base.group_user,r,
+access_vendor_location_manager,vendor location manager,axv.vendor.location,purchase.group_purchase_manager,crud,
+access_vendor_stock_user,vendor stock user,axv.vendor.stock,base.group_user,r,
+access_vendor_stock_manager,vendor stock manager,axv.vendor.stock,purchase.group_purchase_manager,crud,
+access_import_wizard_manager,vendor import manager,axv.import.wizard,purchase.group_purchase_manager,crud,
+access_import_line_manager,vendor import line manager,axv.import.line,purchase.group_purchase_manager,crud,
+rule_vendor_product_company,Vendor products: allowed companies,axv.vendor.product,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_vendor_price_company,Vendor prices: allowed companies,axv.vendor.price,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_vendor_location_company,Vendor locations: allowed companies,axv.vendor.location,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_vendor_stock_company,Vendor stock: allowed companies,axv.vendor.stock,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
