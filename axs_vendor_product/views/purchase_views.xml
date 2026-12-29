@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_vendor_stock" model="ir.ui.view">
+        <field name="name">purchase.order.form.axv.vendor.stock</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_qty']" position="after">
+                <field name="axv_vendor_known" invisible="1"/>
+                <field name="axv_short" invisible="1"/>
+                <field name="axv_vendor_qty" optional="show"
+                       decoration-warning="axv_short" decoration-success="axv_vendor_known and not axv_short" attrs="{'invisible': [('axv_vendor_known', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

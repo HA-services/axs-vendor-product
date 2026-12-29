@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_vendor" model="ir.ui.view">
+        <field name="name">res.config.settings.form.axv.vendor</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='purchase']" position="inside">
+                <h2>Vendor Catalog</h2>
+                <div class="row mt16 o_settings_container" name="axv_vendor_catalog">
+                    <div class="col-12 col-lg-6 o_setting_box" id="axv_auto_catalog">
+                        <div class="o_setting_left_pane"><field name="axv_auto_catalog"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="axv_auto_catalog"/>
+                            <div class="text-muted">Every vendor price added to a product also creates a vendor product.</div>
+                            <div class="mt8">
+                                <button name="action_axv_generate_catalog" type="object" string="Add Existing Vendor Prices"
+                                        icon="fa-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axv_stale_days">
+                        <div class="o_setting_right_pane">
+                            <label for="axv_stale_days" string="Outdate Old Vendor Stock"/>
+                            <div class="text-muted">Stock not updated for this number of days is marked as outdated every night. 0 keeps it.</div>
+                            <div class="mt8"><field name="axv_stale_days" class="oe_inline"/> days</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axv_templates">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Import Templates</span>
+                            <div class="text-muted">Spreadsheets with the columns of the price and stock imports.</div>
+                            <div class="mt8">
+                                <button name="action_axv_price_template" type="object" string="Prices Template"
+                                        icon="fa-download" class="btn-link"/>
+                                <button name="action_axv_stock_template" type="object" string="Stock Template"
+                                        icon="fa-download" class="btn-link"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axv_price_tips">
+                        <div class="o_setting_right_pane">
+                            <label for="axv_price_tips"/>
+                            <div class="text-muted">Shown in the Help tab of the price import.</div>
+                            <field name="axv_price_tips" class="w-100"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axv_stock_tips">
+                        <div class="o_setting_right_pane">
+                            <label for="axv_stock_tips"/>
+                            <div class="text-muted">Shown in the Help tab of the stock import.</div>
+                            <field name="axv_stock_tips" class="w-100"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

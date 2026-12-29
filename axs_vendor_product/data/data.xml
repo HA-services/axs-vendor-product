@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mt_vendor_product_created" model="mail.message.subtype">
+        <field name="name">Vendor Product Created</field>
+        <field name="res_model">axv.vendor.product</field>
+        <field name="default" eval="True"/>
+        <field name="description">Vendor product created</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="mt_vendor_product_price" model="mail.message.subtype">
+        <field name="name">Vendor Price Updated</field>
+        <field name="res_model">axv.vendor.product</field>
+        <field name="default" eval="True"/>
+        <field name="description">Vendor price updated</field>
+        <field name="sequence">101</field>
+    </record>
+    <record id="mt_vendor_product_stock" model="mail.message.subtype">
+        <field name="name">Vendor Stock Updated</field>
+        <field name="res_model">axv.vendor.product</field>
+        <field name="default" eval="True"/>
+        <field name="description">Vendor stock updated</field>
+        <field name="sequence">102</field>
+    </record>
+    <record id="mt_partner_vendor_created" model="mail.message.subtype">
+        <field name="name">New Vendor Products</field>
+        <field name="res_model">res.partner</field>
+        <field name="default" eval="False"/>
+        <field name="sequence">100</field>
+    </record>
+    <record id="mt_partner_vendor_price" model="mail.message.subtype">
+        <field name="name">Vendor Price Updates</field>
+        <field name="res_model">res.partner</field>
+        <field name="default" eval="False"/>
+        <field name="sequence">101</field>
+    </record>
+    <record id="mt_partner_vendor_stock" model="mail.message.subtype">
+        <field name="name">Vendor Stock Updates</field>
+        <field name="res_model">res.partner</field>
+        <field name="default" eval="False"/>
+        <field name="sequence">102</field>
+    </record>
+
+    <record id="cron_outdate_stale_stock" model="ir.cron">
+        <field name="name">Vendor Products: outdate old vendor stock</field>
+        <field name="model_id" ref="model_axv_vendor_stock"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_outdate_stale()</field>
+        <field name="interval_number">1</field>
+        <field name="numbercall">-1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
